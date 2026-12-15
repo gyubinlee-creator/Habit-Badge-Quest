@@ -44,9 +44,13 @@ Storage keys: `habit-badge-quest-v1` (data), `habit-badge-quest-lang` (language)
 
 ```
 .
-├── index.html   # the whole app
+├── index.html       # the whole app
+├── manifest.json    # "Add to Home Screen" settings (name, colors, icons)
+├── icons/           # character icon (SVG + 180/192/512 px PNG)
 └── README.md
 ```
+
+After adding the page to a phone's home screen, it opens full-screen like an app with the character icon. If you already added an earlier version, remove it and add it again to refresh the icon.
 
 ## Customizing
 
