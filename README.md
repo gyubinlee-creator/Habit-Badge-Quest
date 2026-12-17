@@ -17,6 +17,8 @@ Single static `index.html`. No build step, no dependencies, no backend.
 - **Insights:** average completion, longest streaks, best and weakest weekday, most and least consistent habits, weekday and 8-week trend charts.
 - **Backup and restore:** export all data as JSON text, import by paste or file.
 - **Bilingual:** Korean and English toggle, remembered per browser.
+- **Dark mode:** Auto (follows your device), Light or Dark, set in Settings.
+- **Focused pages:** a sidebar (bottom tab bar on phones) switches between Today, History, Badges and Settings.
 
 ## Getting started
 

@@ -265,21 +265,63 @@ li.on .nm{color:rgba(20,20,43,.45)}
 .gb:hover{background:var(--hover)}
 .enote{width:100%;border:0;background:var(--card2);border-radius:999px;padding:9px 14px;font-size:14px;color:var(--ink)}
 .nt{margin-top:3px;font-style:italic;color:var(--ink)}
+/* pages + nav + settings */
+.pg{display:none}.pg.on{display:block}
+.pg>h3:first-child{margin-top:4px}
+.nav{position:fixed;z-index:5;left:0;top:0;bottom:0;width:188px;padding:28px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card);border-right:1px solid var(--line)}
+.nav button{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--muted);padding:11px 14px;border-radius:16px;cursor:pointer;font-size:15px;font-weight:600;text-align:left}
+.nav button i{font-style:normal;font-size:18px}
+.nav button:hover{background:var(--hover)}
+.nav button.act{background:var(--lime);color:var(--ink)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border-radius:22px;padding:14px 18px;margin-bottom:12px;font-weight:600}
+.seg{display:inline-flex;background:var(--card2);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:var(--muted);padding:6px 14px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:600}
+.seg button.act{background:var(--ink);color:#fff}
+@media(min-width:760px){body{padding-left:210px}}
+@media(max-width:759px){
+  .nav{top:auto;width:auto;right:0;flex-direction:row;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);gap:2px}
+  .nav button{flex:1;flex-direction:column;gap:2px;padding:6px 4px;font-size:11px;text-align:center}
+  body{padding-bottom:84px}
+  .toast{bottom:90px}
+}
+/* dark theme */
+html[data-theme=dark]{--bg:#18211D;--card:#232E29;--card2:#2C3934;--text:#E6EDE5;--muted:#9AA79F;--line:#35433C;--hover:#2F3C36}
+html[data-theme=dark] body{background:radial-gradient(circle at 6% 3%,#1F2B25 0 130px,transparent 131px),radial-gradient(circle at 94% 72%,#4F6B5C33 0 100px,transparent 101px),var(--bg);color:var(--text)}
+html[data-theme=dark] :is(h1,h3,h4.sec){color:var(--text)}
+html[data-theme=dark] :is(.stat,.cat,.medal.got){color:var(--ink)}
+html[data-theme=dark] :is(.stat span){color:rgba(20,20,43,.68)}
+html[data-theme=dark] :is(.hcat,.dlist,.chart,.tile,.sum div,.medal,.editp,.bk,.cd,.tb,.wc,.btn){background:var(--card);color:var(--text)}
+html[data-theme=dark] .medal.got{background:var(--lime);color:var(--ink)}
+html[data-theme=dark] .cd.blank{background:none}
+html[data-theme=dark] .cd.today,html[data-theme=dark] .editp{border-color:var(--lime)}
+html[data-theme=dark] .wc.clear{background:var(--lime);color:var(--ink)}
+html[data-theme=dark] .wc.today{background:var(--lime);color:var(--ink)}
+html[data-theme=dark] .cat.done{box-shadow:0 0 0 3px var(--lime)}
+html[data-theme=dark] .bar{background:var(--card2)}
+html[data-theme=dark] .tabs .btn.act,html[data-theme=dark] .seg button.act{background:var(--lime);color:var(--ink)}
+html[data-theme=dark] :is(.tb input,.enote){color:var(--text)}
+html[data-theme=dark] :is(.add input,.newcat input){color:var(--ink)}
+html[data-theme=dark] .newcat{background:rgba(255,255,255,.05);color:var(--text)}
+html[data-theme=dark] .toast{background:var(--lime);color:var(--ink)}
+html[data-theme=dark] .nav{background:var(--card)}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
+<nav class="nav" id="nav" aria-label="Pages">
+  <button type="button" data-pg="today"><i>🏠</i><span data-i="navToday"></span></button>
+  <button type="button" data-pg="hist"><i>📅</i><span data-i="navHist"></span></button>
+  <button type="button" data-pg="ach"><i>🏆</i><span data-i="navAch"></span></button>
+  <button type="button" data-pg="set"><i>⚙️</i><span data-i="navSet"></span></button>
+</nav>
 <div class="wrap">
+<div class="pg on" id="pg-today">
   <header>
     <div>
       <h1 id="title"></h1>
       <div class="sub" id="today"></div>
     </div>
     <div class="right">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="ko">한국어</button>
-        <button type="button" data-lang="en">English</button>
-      </div>
       <div class="stats">
         <div class="stat"><b id="sBadges">0</b><span data-i="todayBadges"></span></div>
         <div class="stat"><b id="sTotal">0</b><span data-i="totalBadges"></span></div>
@@ -297,15 +339,35 @@ li.on .nm{color:rgba(20,20,43,.45)}
   <div class="wstrip" id="wstrip"></div>
   <div class="tbox" id="tbox"></div>
   <div class="grid" id="grid"></div>
+</div>
 
+<div class="pg" id="pg-hist">
   <h3 data-i="histTitle"></h3>
   <div class="tabs" id="htabs"></div>
   <div id="hist"></div>
   <div id="ins"></div>
+</div>
 
+<div class="pg" id="pg-ach">
   <h3 data-i="achTitle"></h3>
   <div class="shelf" id="shelf"></div>
+</div>
 
+<div class="pg" id="pg-set">
+  <h3 data-i="setTitle"></h3>
+  <div class="srow"><span data-i="langLbl"></span>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="ko">한국어</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </div>
+  <div class="srow"><span data-i="themeLbl"></span>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-th="auto" data-i="thAuto"></button>
+      <button type="button" data-th="light" data-i="thLight"></button>
+      <button type="button" data-th="dark" data-i="thDark"></button>
+    </div>
+  </div>
   <div class="foot">
     <div class="hint" data-i="hint" data-html="1"></div>
     <button class="btn" id="bExport"></button>
@@ -323,6 +385,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
       <button class="btn" id="bkClose"></button>
     </div>
   </div>
+</div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -343,6 +406,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
       noteLbl:'오늘의 한 줄 메모', notePh:'오늘의 한 줄 메모',
       a2hs:'폰에서 앱처럼 쓰려면 브라우저 메뉴에서 "홈 화면에 추가"를 선택하세요.', totalBadges:'누적 뱃지', streak:'🔥 올클리어 연속', lv:'Lv.',
       achTitle:'🎖 업적 컬렉션', histTitle:'📅 나의 습관 기록',
+      navToday:'오늘', navHist:'기록', navAch:'업적', navSet:'설정', setTitle:'⚙️ 설정', langLbl:'언어', themeLbl:'화면 모드', thAuto:'자동', thLight:'라이트', thDark:'다크',
       hint:'카테고리 안의 <b>오늘 예정된 습관을 모두</b> 완수하면 그날의 뱃지를 획득합니다. 기록은 이 브라우저에 저장되니 백업을 권장해요.',
       reset:'전체 초기화', resetConfirm:'정말 초기화? 한 번 더 클릭',
       t1:'새싹', t2:'브론즈', t3:'실버', t4:'골드', t5:'다이아',
@@ -382,6 +446,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
       noteLbl:'One-line note for today', notePh:'One-line note for today',
       a2hs:'To use it like an app on your phone, choose "Add to Home Screen" in your browser menu.', totalBadges:'Total badges', streak:'🔥 All-clear streak', lv:'Lv.',
       achTitle:'🎖 Achievements', histTitle:'📅 My Habit History',
+      navToday:'Today', navHist:'History', navAch:'Badges', navSet:'Settings', setTitle:'⚙️ Settings', langLbl:'Language', themeLbl:'Appearance', thAuto:'Auto', thLight:'Light', thDark:'Dark',
       hint:'Complete <b>all habits scheduled for the day</b> in a category to earn its badge. Data is stored in this browser, so back it up now and then.',
       reset:'Reset all', resetConfirm:'Really reset? Click again',
       t1:'Sprout', t2:'Bronze', t3:'Silver', t4:'Gold', t5:'Diamond',
@@ -568,6 +633,31 @@ li.on .nm{color:rgba(20,20,43,.45)}
     return '<svg class="char" viewBox="0 0 80 84" aria-hidden="true">'+arms+legs+'<g fill="rgba(255,255,255,.8)">'+s.p+'</g>'+face+'</svg>';
   }
 
+  let page='today';
+  function go(p){
+    page=p;
+    document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id==='pg-'+p));
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.pg===p));
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.pg)));
+
+  const THKEY='habit-badge-quest-theme';
+  let theme='auto';
+  try{theme=localStorage.getItem(THKEY)||'auto'}catch(e){}
+  const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function applyTheme(){
+    const dark=theme==='dark'||(theme==='auto'&&mq&&mq.matches);
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?'#1B2420':'#CFE0D0';
+    document.querySelectorAll('.seg button[data-th]').forEach(b=>b.classList.toggle('act',b.dataset.th===theme));
+  }
+  document.querySelectorAll('.seg button[data-th]').forEach(b=>b.addEventListener('click',()=>{
+    theme=b.dataset.th;try{localStorage.setItem(THKEY,theme)}catch(e){}
+    applyTheme();
+  }));
+  if(mq&&mq.addEventListener)mq.addEventListener('change',applyTheme);
+
   function renderStrip(){
     const box=document.getElementById('wstrip');box.innerHTML='';
     const now=new Date();now.setHours(0,0,0,0);
@@ -578,7 +668,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
       b.className='wc'+(S.allClear[k]?' clear':'')+(k===dkey(now)?' today':'')+(fut?' fut':'');
       b.innerHTML='<b>'+d.getDate()+'</b><small>'+esc(T('dow')[d.getDay()])+'</small>';
       if(!fut)b.addEventListener('click',()=>{
-        editDate=k;renderHist();
+        editDate=k;renderHist();go('hist');
         const p=document.querySelector('.editp');if(p&&p.scrollIntoView)p.scrollIntoView({block:'center',behavior:'smooth'});
       });
       box.appendChild(b);
@@ -607,7 +697,8 @@ li.on .nm{color:rgba(20,20,43,.45)}
       const v=T(el.dataset.i);
       if(el.dataset.html)el.innerHTML=v;else el.textContent=v;
     });
-    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('act',b.dataset.lang===lang));
+    document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('act',b.dataset.lang===lang));
+    applyTheme();
     const r=document.getElementById('reset');if(!r.dataset.c)r.textContent=T('reset');
     document.getElementById('bExport').textContent=T('bExport');
     document.getElementById('bImport').textContent=T('bImport');
@@ -663,7 +754,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
         const li=document.createElement('li');
         li.className=(isDone(today,h.id)?'on':'')+(scheduled?'':' off');
         li.innerHTML='<span class="chk">✓</span><span class="nm">'+esc(nm(h))+'</span>'+
-          (h.days?'<span class="dl">'+esc(scheduled?daysLabel(h):T('rest')+' · '+daysLabel(h))+'</span>':'')+
+          (scheduled?'':'<span class="dl">'+esc(T('rest'))+'</span>')+
           '<button class="cal-b'+(openSched.has(h.id)?' open':'')+'" title="'+esc(T('schedBtn'))+'" aria-label="'+esc(T('schedBtn'))+'">🗓</button>'+
           '<button class="x" title="'+esc(T('delHabit'))+'" aria-label="'+esc(T('delHabit'))+'">✕</button>';
         li.addEventListener('click',e=>{
@@ -678,7 +769,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
             if(openSched.has(h.id))openSched.delete(h.id);else openSched.add(h.id);
             render();return;
           }
-          if(!scheduled){toast(T('rest')+' · '+daysLabel(h));return}
+          if(!scheduled){toast(T('rest'));return}
           toggle(today,h.id,c.id);
         });
         ul.appendChild(li);
@@ -846,7 +937,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
       c.habits.forEach(h=>{
         const sd=past.filter(x=>!h.days||h.days.includes(x.d.getDay()));
         const cnt=sd.filter(x=>isDone(x.k,h.id)).length;
-        html+='<div class="hh"><span class="n">'+esc(nm(h))+(h.days?' <small class="dl">'+esc(daysLabel(h))+'</small>':'')+'</span><span class="mb"><i style="width:'+(sd.length?cnt/sd.length*100:0)+'%"></i></span><span class="ct">'+cnt+'/'+sd.length+'</span></div>';
+        html+='<div class="hh"><span class="n">'+esc(nm(h))+'</span><span class="mb"><i style="width:'+(sd.length?cnt/sd.length*100:0)+'%"></i></span><span class="ct">'+cnt+'/'+sd.length+'</span></div>';
       });
       if(!c.habits.length)html+='<div class="hh"><span class="n" style="color:var(--muted)">'+esc(T('noHabits'))+'</span></div>';
       html+='</div>';
@@ -1018,7 +1109,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
     bk.classList.remove('show');bkMode='';toast(T('imported'));
   });
 
-  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
     lang=b.dataset.lang;
     try{localStorage.setItem(LKEY,lang)}catch(e){}
     render();
@@ -1051,6 +1142,7 @@ li.on .nm{color:rgba(20,20,43,.45)}
     raf=P.length?requestAnimationFrame(tick):0;
   }
 
+  go('today');
   render();
 })();
 </script>
