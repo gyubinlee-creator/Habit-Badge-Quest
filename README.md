@@ -18,7 +18,7 @@ Single static `index.html`. No build step, no dependencies, no backend.
 - **Backup and restore:** export all data as JSON text, import by paste or file.
 - **Bilingual:** Korean and English toggle, remembered per browser.
 - **Dark mode:** Auto (follows your device), Light or Dark, set in Settings.
-- **Focused pages:** a sidebar (bottom tab bar on phones) switches between Today, History, Badges and Settings.
+- **Focused pages:** a sidebar (a top-right menu button on phones) switches between Today, History, Badges and Settings.
 
 ## Getting started
 

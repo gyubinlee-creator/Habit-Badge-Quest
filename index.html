@@ -71,6 +71,8 @@ li:hover .x,li:hover .cal-b,.cal-b.open{opacity:1}
 @media(hover:none){.x,.cal-b{opacity:.6}}
 li.sr{background:none;padding:2px 4px 4px 36px;cursor:default;flex-wrap:wrap;gap:5px}
 li.sr:hover{background:none}
+li.sr .hname{flex:1 1 100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:6px 10px;font-size:13px}
+li.sr .hname:focus{outline:2px solid var(--c)}
 li.sr:active{transform:none}
 .dchip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer}
 .dchip.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -223,6 +225,8 @@ li.on .nm{color:rgba(20,20,43,.45)}
 .dchip.on{background:var(--ink);color:#fff}
 .add input{background:#fff;border:0;border-radius:999px;padding:9px 14px}
 .add input:focus{outline:2px solid var(--ink)}
+li.sr .hname{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:7px 12px}
+li.sr .hname:focus{outline:2px solid var(--ink)}
 .add button{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 16px}
 .add button:hover{background:#2b2b55}
 .btn{border-radius:999px;background:#fff;border:0}
@@ -278,11 +282,13 @@ li.on .nm{color:rgba(20,20,43,.45)}
 .seg button{border:0;background:none;color:var(--muted);padding:6px 14px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:600}
 .seg button.act{background:var(--ink);color:#fff}
 @media(min-width:760px){body{padding-left:210px}}
+.mbtn{display:none}
 @media(max-width:759px){
-  .nav{top:auto;width:auto;right:0;flex-direction:row;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);gap:2px}
-  .nav button{flex:1;flex-direction:column;gap:2px;padding:6px 4px;font-size:11px;text-align:center}
-  body{padding-bottom:84px}
-  .toast{bottom:90px}
+  body{padding-top:60px}
+  .mbtn{display:flex;align-items:center;gap:6px;position:fixed;z-index:7;top:10px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px -6px #0004}
+  .nav{display:none;top:56px;right:12px;left:auto;bottom:auto;width:170px;padding:8px;gap:2px;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 30px -10px #0005}
+  .nav.open{display:flex}
+}
 }
 /* dark theme */
 html[data-theme=dark]{--bg:#18211D;--card:#232E29;--card2:#2C3934;--text:#E6EDE5;--muted:#9AA79F;--line:#35433C;--hover:#2F3C36}
@@ -301,6 +307,7 @@ html[data-theme=dark] .bar{background:var(--card2)}
 html[data-theme=dark] .tabs .btn.act,html[data-theme=dark] .seg button.act{background:var(--lime);color:var(--ink)}
 html[data-theme=dark] :is(.tb input,.enote){color:var(--text)}
 html[data-theme=dark] :is(.add input,.newcat input){color:var(--ink)}
+html[data-theme=dark] li.sr .hname{background:#fff;color:var(--ink);border-color:transparent}
 html[data-theme=dark] .newcat{background:rgba(255,255,255,.05);color:var(--text)}
 html[data-theme=dark] .toast{background:var(--lime);color:var(--ink)}
 html[data-theme=dark] .nav{background:var(--card)}
@@ -308,6 +315,7 @@ html[data-theme=dark] .nav{background:var(--card)}
 </head>
 <body>
 <canvas id="fx"></canvas>
+<button type="button" class="mbtn" id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="nav"></button>
 <nav class="nav" id="nav" aria-label="Pages">
   <button type="button" data-pg="today"><i>🏠</i><span data-i="navToday"></span></button>
   <button type="button" data-pg="hist"><i>📅</i><span data-i="navHist"></span></button>
@@ -406,7 +414,7 @@ html[data-theme=dark] .nav{background:var(--card)}
       noteLbl:'오늘의 한 줄 메모', notePh:'오늘의 한 줄 메모',
       a2hs:'폰에서 앱처럼 쓰려면 브라우저 메뉴에서 "홈 화면에 추가"를 선택하세요.', totalBadges:'누적 뱃지', streak:'🔥 올클리어 연속', lv:'Lv.',
       achTitle:'🎖 업적 컬렉션', histTitle:'📅 나의 습관 기록',
-      navToday:'오늘', navHist:'기록', navAch:'업적', navSet:'설정', setTitle:'⚙️ 설정', langLbl:'언어', themeLbl:'화면 모드', thAuto:'자동', thLight:'라이트', thDark:'다크',
+      renameLbl:'습관 이름 수정', navToday:'오늘', navHist:'기록', navAch:'업적', navSet:'설정', setTitle:'⚙️ 설정', langLbl:'언어', themeLbl:'화면 모드', thAuto:'자동', thLight:'라이트', thDark:'다크',
       hint:'카테고리 안의 <b>오늘 예정된 습관을 모두</b> 완수하면 그날의 뱃지를 획득합니다. 기록은 이 브라우저에 저장되니 백업을 권장해요.',
       reset:'전체 초기화', resetConfirm:'정말 초기화? 한 번 더 클릭',
       t1:'새싹', t2:'브론즈', t3:'실버', t4:'골드', t5:'다이아',
@@ -446,7 +454,7 @@ html[data-theme=dark] .nav{background:var(--card)}
       noteLbl:'One-line note for today', notePh:'One-line note for today',
       a2hs:'To use it like an app on your phone, choose "Add to Home Screen" in your browser menu.', totalBadges:'Total badges', streak:'🔥 All-clear streak', lv:'Lv.',
       achTitle:'🎖 Achievements', histTitle:'📅 My Habit History',
-      navToday:'Today', navHist:'History', navAch:'Badges', navSet:'Settings', setTitle:'⚙️ Settings', langLbl:'Language', themeLbl:'Appearance', thAuto:'Auto', thLight:'Light', thDark:'Dark',
+      renameLbl:'Rename habit', navToday:'Today', navHist:'History', navAch:'Badges', navSet:'Settings', setTitle:'⚙️ Settings', langLbl:'Language', themeLbl:'Appearance', thAuto:'Auto', thLight:'Light', thDark:'Dark',
       hint:'Complete <b>all habits scheduled for the day</b> in a category to earn its badge. Data is stored in this browser, so back it up now and then.',
       reset:'Reset all', resetConfirm:'Really reset? Click again',
       t1:'Sprout', t2:'Bronze', t3:'Silver', t4:'Gold', t5:'Diamond',
@@ -638,9 +646,21 @@ html[data-theme=dark] .nav{background:var(--card)}
     page=p;
     document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id==='pg-'+p));
     document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.pg===p));
+    closeNav();updMbtn();
     window.scrollTo(0,0);
   }
+  function closeNav(){document.getElementById('nav').classList.remove('open');document.getElementById('mbtn').setAttribute('aria-expanded','false')}
+  function updMbtn(){
+    const b=document.querySelector('.nav button[data-pg="'+page+'"]');
+    document.getElementById('mbtn').textContent=b.querySelector('i').textContent+' '+b.querySelector('span').textContent+' ▾';
+  }
   document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.pg)));
+  document.getElementById('mbtn').addEventListener('click',e=>{
+    e.stopPropagation();
+    const n=document.getElementById('nav'),o=n.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded',o?'true':'false');
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('#nav'))closeNav()});
 
   const THKEY='habit-badge-quest-theme';
   let theme='auto';
@@ -699,6 +719,7 @@ html[data-theme=dark] .nav{background:var(--card)}
     });
     document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('act',b.dataset.lang===lang));
     applyTheme();
+    updMbtn();
     const r=document.getElementById('reset');if(!r.dataset.c)r.textContent=T('reset');
     document.getElementById('bExport').textContent=T('bExport');
     document.getElementById('bImport').textContent=T('bImport');
@@ -775,6 +796,14 @@ html[data-theme=dark] .nav{background:var(--card)}
         ul.appendChild(li);
         if(openSched.has(h.id)){
           const sr=document.createElement('li');sr.className='sr';
+          const ni=document.createElement('input');ni.className='hname';ni.maxLength=40;ni.value=nm(h);ni.setAttribute('aria-label',T('renameLbl'));
+          ni.addEventListener('change',()=>{
+            const v=ni.value.trim();
+            if(!v||v===nm(h)){ni.value=nm(h);return}
+            h.name=v;delete h.k;save();render();
+          });
+          ni.addEventListener('keydown',e=>{if(e.key==='Enter')ni.blur()});
+          sr.appendChild(ni);
           DOW_ORDER.forEach(w=>{
             const on=!h.days||h.days.includes(w);
             const b=document.createElement('button');b.type='button';b.className='dchip'+(on?' on':'');b.textContent=T('dow')[w];
